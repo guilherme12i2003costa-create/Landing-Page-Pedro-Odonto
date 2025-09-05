@@ -1,0 +1,359 @@
+import React from 'react';
+import './App.css';
+import { Button } from './components/ui/button';
+import { Card, CardContent, CardDescription, CardHeader, CardTitle } from './components/ui/card';
+import { Badge } from './components/ui/badge';
+import { 
+  Smile, 
+  Star, 
+  Users, 
+  TrendingUp, 
+  Target, 
+  MessageCircle,
+  Phone,
+  Clock,
+  CheckCircle,
+  Heart,
+  Zap,
+  Award
+} from 'lucide-react';
+import esteticaOdontologica from './assets/estetica_odontologica.png';
+import drPedroReis from './assets/pedro-55.png';
+
+function App() {
+  const personas = [
+    {
+      nome: "Mariana",
+      idade: "21 anos",
+      perfil: "Jovem Estudante Estética-Consciente",
+      objetivo: "Ter um sorriso branco e alinhado para se sentir mais confiante",
+      icon: <Smile className="w-8 h-8" />,
+      color: "bg-gradient-to-br from-blue-400 to-blue-600"
+    },
+    {
+      nome: "João",
+      idade: "35 anos", 
+      perfil: "Operário da Indústria Moveleira",
+      objetivo: "Manter a saúde bucal para não faltar ao trabalho",
+      icon: <Users className="w-8 h-8" />,
+      color: "bg-gradient-to-br from-blue-500 to-blue-700"
+    },
+    {
+      nome: "Carla",
+      idade: "28 anos",
+      perfil: "Mãe de Primeira Viagem", 
+      objetivo: "Cuidar da saúde bucal do filho desde cedo",
+      icon: <Heart className="w-8 h-8" />,
+      color: "bg-gradient-to-br from-blue-300 to-blue-500"
+    },
+    {
+      nome: "Dona Aparecida",
+      idade: "67 anos",
+      perfil: "Idosa Prevenida",
+      objetivo: "Manter próteses em bom estado, preservar autoestima",
+      icon: <Star className="w-8 h-8" />,
+      color: "bg-gradient-to-br from-blue-600 to-blue-800"
+    },
+    {
+      nome: "Pedro",
+      idade: "14 anos",
+      perfil: "Adolescente com Aparelho",
+      objetivo: "Corrigir os dentes para estética e saúde",
+      icon: <Zap className="w-8 h-8" />,
+      color: "bg-gradient-to-br from-blue-200 to-blue-400"
+    },
+    {
+      nome: "Luciana",
+      idade: "42 anos",
+      perfil: "Profissional Liberal",
+      objetivo: "Clareamento e manutenção preventiva",
+      icon: <Award className="w-8 h-8" />,
+      color: "bg-gradient-to-br from-blue-700 to-blue-900"
+    },
+    {
+      nome: "Ricardo",
+      idade: "48 anos",
+      perfil: "Empresário Local",
+      objetivo: "Investir em implantes e estética premium",
+      icon: <TrendingUp className="w-8 h-8" />,
+      color: "bg-gradient-to-br from-blue-500 to-cyan-600"
+    },
+    {
+      nome: "Tatiane",
+      idade: "24 anos",
+      perfil: "Jovem Influencer Local",
+      objetivo: "Ter sorriso perfeito para fotos e vídeos",
+      icon: <Target className="w-8 h-8" />,
+      color: "bg-gradient-to-br from-blue-400 to-cyan-500"
+    },
+    {
+      nome: "Roberto",
+      idade: "39 anos",
+      perfil: "Pai de Família",
+      objetivo: "Garantir saúde bucal de toda família sem comprometer orçamento",
+      icon: <Users className="w-8 h-8" />,
+      color: "bg-gradient-to-br from-blue-600 to-cyan-700"
+    }
+  ];
+
+  const ideiasReels = [
+    "Antes e Depois Surpreendente: Mostre transformações reais de sorrisos",
+    "Mitos e Verdades: Perguntas rápidas sobre cuidados dentários",
+    "Dicas Rápidas de Higiene: Uso correto do fio dental, escovação",
+    "Truques e Hacks: Soluções rápidas para mau hálito ou clareamento",
+    "Curiosidades Dentárias: Fatos interessantes sobre dentes",
+    "Tendências e Desafios: Participar de trends adaptadas para odontologia",
+    "Erros Comuns de Pacientes: Mostrar erros na escovação",
+    "Humor Odontológico: Memes e situações engraçadas do consultório",
+    "Transformação Digital: Mostrar tecnologia e procedimentos modernos"
+  ];
+
+  const ideiasAnuncios = [
+    "Oferta Limitada: Clareamento dental por preço especial",
+    "Prova Social: Depoimentos reais e antes/depois de pacientes",
+    "Benefício Claro: Destaque mudanças na vida do paciente",
+    "Chamada para Ação Direta: 'Agende agora sua avaliação gratuita!'",
+    "Segmentação por Problema: Abordar problemas como dentes amarelados",
+    "Vídeo Demonstrativo: Mostrar procedimento seguro e moderno",
+    "Garantia ou Confiança: Profissionais especializados certificados",
+    "Comparação Visual: Lado a lado antes e depois do procedimento",
+    "Promoção de Pacote: Combinar serviços com desconto especial"
+  ];
+
+  const beneficiosTrafegoPago = [
+    {
+      titulo: "Alcance Direcionado",
+      descricao: "Chegue exatamente ao seu público-alvo em Arapongas e região",
+      icon: <Target className="w-6 h-6" />
+    },
+    {
+      titulo: "Resultados Mensuráveis",
+      descricao: "Acompanhe cada clique, visualização e agendamento em tempo real",
+      icon: <TrendingUp className="w-6 h-6" />
+    },
+    {
+      titulo: "Custo-Benefício",
+      descricao: "Invista apenas no que gera resultados para sua clínica",
+      icon: <CheckCircle className="w-6 h-6" />
+    },
+    {
+      titulo: "Crescimento Acelerado",
+      descricao: "Aumente sua base de pacientes rapidamente com estratégias eficazes",
+      icon: <Zap className="w-6 h-6" />
+    }
+  ];
+
+  return (
+    <div className="min-h-screen bg-gradient-to-br from-blue-50 via-white to-purple-50">
+      {/* Header */}
+      <header className="relative overflow-hidden bg-gradient-to-r from-cyan-500 via-blue-500 to-purple-600 text-white">
+        <div className="absolute inset-0 bg-black/10"></div>
+        <div className="relative container mx-auto px-4 py-20 text-center">
+          <div className="animate-fade-in-up">
+            <h1 className="text-5xl md:text-7xl font-bold mb-6 bg-gradient-to-r from-white to-yellow-200 bg-clip-text text-transparent">
+              Bem-vindo Dr. Pedro Reis
+            </h1>
+            <p className="text-xl md:text-2xl mb-8 text-blue-100">
+              Transforme sua clínica odontológica com estratégias de marketing digital que realmente funcionam
+            </p>
+            <div className="flex justify-center">
+              <img 
+                src={drPedroReis} 
+                alt="Dr. Pedro Reis" 
+                className="w-64 h-64 rounded-full shadow-2xl border-4 border-white/30 object-cover"
+              />
+            </div>
+          </div>
+        </div>
+      </header>
+
+      {/* Seção Mercado */}
+      <section className="py-16 bg-white">
+        <div className="container mx-auto px-4">
+          <h2 className="text-4xl font-bold text-center mb-12 text-gray-800">
+            Panorama do Mercado Odontológico em Arapongas
+          </h2>
+          <div className="grid md:grid-cols-3 gap-8">
+            <Card className="border-l-4 border-l-blue-500">
+              <CardHeader>
+                <CardTitle className="flex items-center gap-2">
+                  <Users className="w-6 h-6 text-blue-500" />
+                  População
+                </CardTitle>
+              </CardHeader>
+              <CardContent>
+                <p className="text-2xl font-bold text-blue-600">124.8 mil</p>
+                <p className="text-gray-600">habitantes em Arapongas</p>
+                <p className="text-sm text-gray-500 mt-2">30% entre 20-39 anos, público jovem em crescimento</p>
+              </CardContent>
+            </Card>
+
+            <Card className="border-l-4 border-l-green-500">
+              <CardHeader>
+                <CardTitle className="flex items-center gap-2">
+                  <TrendingUp className="w-6 h-6 text-green-500" />
+                  Oportunidade
+                </CardTitle>
+              </CardHeader>
+              <CardContent>
+                <p className="text-2xl font-bold text-green-600">Alta Demanda</p>
+                <p className="text-gray-600">por estética dental</p>
+                <p className="text-sm text-gray-500 mt-2">Clareamento, ortodontia e implantes em crescimento</p>
+              </CardContent>
+            </Card>
+
+            <Card className="border-l-4 border-l-purple-500">
+              <CardHeader>
+                <CardTitle className="flex items-center gap-2">
+                  <Target className="w-6 h-6 text-purple-500" />
+                  Concorrência
+                </CardTitle>
+              </CardHeader>
+              <CardContent>
+                <p className="text-2xl font-bold text-purple-600">181 dentistas</p>
+                <p className="text-gray-600">registrados na cidade</p>
+                <p className="text-sm text-gray-500 mt-2">Diferenciação digital é essencial</p>
+              </CardContent>
+            </Card>
+          </div>
+        </div>
+      </section>
+
+      {/* Seção Personas */}
+      <section className="py-16 bg-gradient-to-br from-gray-50 to-blue-50">
+        <div className="container mx-auto px-4">
+          <h2 className="text-4xl font-bold text-center mb-12 text-gray-800">
+            Conheça Suas Personas
+          </h2>
+          <div className="grid md:grid-cols-3 gap-6">
+            {personas.map((persona, index) => (
+              <Card key={index} className="hover:shadow-xl transition-all duration-300 transform hover:-translate-y-2">
+                <CardHeader className={`${persona.color} text-white rounded-t-lg`}>
+                  <div className="flex items-center justify-between">
+                    <div>
+                      <CardTitle className="text-xl">{persona.nome}</CardTitle>
+                      <CardDescription className="text-white/90">{persona.idade}</CardDescription>
+                    </div>
+                    <div className="text-white">
+                      {persona.icon}
+                    </div>
+                  </div>
+                </CardHeader>
+                <CardContent className="p-6">
+                  <p className="font-semibold text-gray-700 mb-2">{persona.perfil}</p>
+                  <p className="text-gray-600 text-sm">{persona.objetivo}</p>
+                </CardContent>
+              </Card>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      {/* Seção Ideias de Reels */}
+      <section className="py-16 bg-white">
+        <div className="container mx-auto px-4">
+          <h2 className="text-4xl font-bold text-center mb-12 text-gray-800">
+            9 Ideias de Reels Virais
+          </h2>
+          <div className="grid md:grid-cols-3 gap-6">
+            {ideiasReels.map((ideia, index) => (
+              <Card key={index} className="hover:shadow-lg transition-all duration-300 border-l-4 border-l-blue-500">
+                <CardContent className="p-6">
+                  <div className="flex items-start gap-3">
+                    <Badge variant="secondary" className="bg-blue-100 text-blue-700 font-bold">
+                      {index + 1}
+                    </Badge>
+                    <p className="text-gray-700">{ideia}</p>
+                  </div>
+                </CardContent>
+              </Card>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      {/* Seção Ideias de Anúncios */}
+      <section className="py-16 bg-gradient-to-br from-blue-50 to-cyan-50">
+        <div className="container mx-auto px-4">
+          <h2 className="text-4xl font-bold text-center mb-12 text-gray-800">
+            9 Ideias de Anúncios de Alta Conversão
+          </h2>
+          <div className="grid md:grid-cols-3 gap-6">
+            {ideiasAnuncios.map((ideia, index) => (
+              <Card key={index} className="hover:shadow-lg transition-all duration-300 border-l-4 border-l-blue-500">
+                <CardContent className="p-6">
+                  <div className="flex items-start gap-3">
+                    <Badge variant="secondary" className="bg-blue-100 text-blue-700 font-bold">
+                      {index + 1}
+                    </Badge>
+                    <p className="text-gray-700">{ideia}</p>
+                  </div>
+                </CardContent>
+              </Card>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      {/* Seção Benefícios do Tráfego Pago */}
+      <section className="py-16 bg-white">
+        <div className="container mx-auto px-4">
+          <h2 className="text-4xl font-bold text-center mb-12 text-gray-800">
+            Principais Benefícios do Tráfego Pago
+          </h2>
+          <div className="grid md:grid-cols-2 gap-8">
+            {beneficiosTrafegoPago.map((beneficio, index) => (
+              <Card key={index} className="hover:shadow-xl transition-all duration-300 transform hover:-translate-y-1">
+                <CardContent className="p-8">
+                  <div className="flex items-start gap-4">
+                    <div className="bg-gradient-to-br from-blue-500 to-cyan-600 p-3 rounded-lg text-white">
+                      {beneficio.icon}
+                    </div>
+                    <div>
+                      <h3 className="text-xl font-bold text-gray-800 mb-2">{beneficio.titulo}</h3>
+                      <p className="text-gray-600">{beneficio.descricao}</p>
+                    </div>
+                  </div>
+                </CardContent>
+              </Card>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      {/* CTA Section */}
+      <section className="py-20 bg-gradient-to-r from-blue-500 via-cyan-500 to-blue-600 text-white">
+        <div className="container mx-auto px-4 text-center">
+          <div className="max-w-3xl mx-auto">
+            <Clock className="w-16 h-16 mx-auto mb-6 text-blue-100" />
+            <h2 className="text-4xl md:text-5xl font-bold mb-6">
+              Reserve 30 minutos para fazermos uma reunião
+            </h2>
+            <p className="text-xl mb-8 text-blue-100">
+              Vamos discutir como transformar sua clínica odontológica com estratégias de marketing digital eficazes
+            </p>
+            <Button 
+              size="lg" 
+              className="bg-green-500 hover:bg-green-600 text-white font-bold py-4 px-8 rounded-full text-xl shadow-2xl transform hover:scale-105 transition-all duration-300"
+              onClick={() => window.open("https://wa.me/5543996173746?text=Olá! Gostaria de agendar uma reunião de 30 minutos para discutir estratégias de marketing digital para minha clínica odontológica.", "_blank")}
+            >
+              <MessageCircle className="w-6 h-6 mr-2" />
+              Falar no WhatsApp
+            </Button>
+          </div>
+        </div>
+      </section>
+
+      {/* Footer */}
+      <footer className="py-8 bg-gray-900 text-white">
+        <div className="container mx-auto px-4 text-center">
+          <p className="text-gray-400">
+            © 2024 Dr. Pedro Reis - Odontologia Moderna e Estética
+          </p>
+        </div>
+      </footer>
+    </div>
+  );
+}
+
+export default App;
